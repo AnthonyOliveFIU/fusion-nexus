@@ -89,7 +89,7 @@
     figureModalBackdrop: document.getElementById("figureModalBackdrop"),
     closeFigureModalBtn: document.getElementById("closeFigureModalBtn"),
     figureModalCaption: document.getElementById("figureModalCaption"),
-    figureModalImg: document.getElementById("figureModalImg"),
+    figureModalBody: document.getElementById("figureModalBody"),
     toast: document.getElementById("toast")
   };
 
@@ -932,8 +932,9 @@
 
     const zoom = e.target.closest("[data-zoom-fig]");
     if (zoom) {
-      els.figureModalImg.src = zoom.getAttribute("data-zoom-fig");
-      els.figureModalCaption.textContent = zoom.getAttribute("data-zoom-cap") || "Technical Figure";
+      const cap = zoom.getAttribute("data-zoom-cap") || "Technical Figure";
+      els.figureModalCaption.textContent = cap;
+      els.figureModalBody.innerHTML = `<img src="${esc(zoom.getAttribute("data-zoom-fig"))}" alt="${esc(cap)}" class="figure-modal-img" />`;
       els.figureModalBackdrop.classList.remove("hidden");
       return;
     }

@@ -12,10 +12,10 @@
   --text-secondary: #3f4550;
   --text-muted: #5a616e;
 
-  /* Fusion Orange Primary Accent */
-  --accent: #c84b00;
-  --accent-btn: #e05a00;
-  --accent-hover: #c04c00;
+  /* Fusion Orange Primary Accent (WCAG AA >= 4.5:1 with #fff button ink) */
+  --accent: #c24900;
+  --accent-btn: #c24900;
+  --accent-hover: #a63d00;
   --accent-soft: #fff2e8;
 
   /* CAD Blueprint Secondary (dimensions / callouts) */
@@ -59,8 +59,8 @@
   --text-muted: #98a2b3;
 
   --accent: #ff8a3d;
-  --accent-btn: #e05a00;
-  --accent-hover: #f56a00;
+  --accent-btn: #c24900;
+  --accent-hover: #d65400;
   --accent-soft: #312116;
 
   --blueprint: #58b8f0;
