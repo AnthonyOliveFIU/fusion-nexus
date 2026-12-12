@@ -1,0 +1,15 @@
+{
+  "name": "Fusion Nexus — Autodesk Fusion Curriculum & AEMS Capstone",
+  "short_name": "Fusion Nexus",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#fafafa",
+  "theme_color": "#e05a00",
+  "icons": [
+    {
+      "src": "assets/fusion-nexus-icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

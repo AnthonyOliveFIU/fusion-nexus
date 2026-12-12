@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" id="metaThemeColor" content="#fafafa" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Fusion Nexus" />
+  <title>Fusion Nexus — Autodesk Fusion Curriculum &amp; AEMS Catamaran Capstone</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="assets/fusion-nexus-icon.png" />
+  <link rel="apple-touch-icon" href="assets/fusion-nexus-icon.png" />
+  <meta name="description" content="Interactive Autodesk Fusion learning handbook, 8 downloadable PDF assignments, CAD parameter drills, and the AEMS RC Catamaran hardware capstone." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Locked Left Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+      <div class="sidebar-header">
+        <button class="brand" id="brandHomeBtn" type="button" title="Fusion Nexus Home">
+          <img src="assets/fusion-nexus-icon.png" alt="" class="brand-logo" width="28" height="28" />
+          <span class="brand-stack">
+            <span class="brand-title">Fusion Nexus</span>
+            <span class="brand-sub">CAD &amp; AEMS Capstone</span>
+          </span>
+        </button>
+        <button class="icon-btn mobile-only" id="closeSidebarBtn" type="button" aria-label="Close navigation">&times;</button>
+      </div>
+
+      <div class="sidebar-scroll">
+        <nav class="nav-section" aria-label="Views">
+          <button class="nav-item active" id="navOverviewBtn" type="button">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+            <span class="nav-label">Handbook</span>
+          </button>
+          <button class="nav-item" id="navAllUnitsBtn" type="button">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+            <span class="nav-label">All Units</span>
+            <span class="nav-meta" id="navTotalUnits">24</span>
+          </button>
+          <button class="nav-item" id="navPdfsBtn" type="button">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6M9 15l3 3 3-3"/></svg>
+            <span class="nav-label">PDF Assignments</span>
+            <span class="nav-meta">8</span>
+          </button>
+          <button class="nav-item" id="navDrillsBtn" type="button">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h4M7 13h10M7 17h6"/></svg>
+            <span class="nav-label">Shortcuts &amp; Drills</span>
+            <span class="nav-meta" id="navDrillsMeta">15</span>
+          </button>
+          <button class="nav-item" id="navCodesignBtn" type="button">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 17h20M4 17l2-6h12l2 6M12 11V4M12 4l4 2-4 2"/></svg>
+            <span class="nav-label">Catamaran Co-Design</span>
+            <span class="nav-meta">AEMS</span>
+          </button>
+          <button class="nav-item" id="navProgressBtn" type="button">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            <span class="nav-label">My Progress</span>
+            <span class="nav-meta" id="navProgressMeta">0%</span>
+          </button>
+        </nav>
+
+        <nav id="sidebarModulesList" class="sidebar-domains" aria-label="Fusion Curriculum Modules"></nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="save-status-pill" id="deviceSaveStatus">
+          <span class="save-dot" aria-hidden="true"></span>
+          <span id="deviceSaveText">Auto-saved on device</span>
+        </div>
+        <div class="sidebar-footer-row">
+          <button class="btn btn-subtle btn-sm" id="openDataModalBtn" type="button" title="Export or Sync Local Progress">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Sync &amp; Save</span>
+          </button>
+          <button class="btn btn-subtle btn-sm" id="themeToggleBtn" type="button" title="Switch Light / Fusion Viewport Dark">
+            <svg id="themeIconSun" class="hidden" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <svg id="themeIconMoon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <span id="themeLabel">Dark</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="sidebar-scrim hidden" id="sidebarScrim"></div>
+
+    <!-- Main Content Column -->
+    <div class="main-column">
+      <header class="topbar">
+        <div class="topbar-inner">
+          <div class="topbar-left">
+            <button class="icon-btn mobile-only" id="openSidebarBtn" type="button" aria-label="Open navigation">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+            </button>
+            <nav class="breadcrumbs" id="breadcrumbs" aria-label="Breadcrumb"></nav>
+            <button class="icon-btn mobile-only topbar-mobile-action" id="mobileThemeBtn" type="button" aria-label="Toggle appearance">
+              <svg id="mobileThemeIconSun" class="hidden" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.85" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+              <svg id="mobileThemeIconMoon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.85" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
+          </div>
+
+          <div class="search-wrap" role="search">
+            <svg class="search-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+            </svg>
+            <input
+              type="search"
+              id="globalSearchInput"
+              class="search-input"
+              placeholder="Search Fusion tools, tolerances, catamaran units..."
+              autocomplete="off"
+              aria-label="Search Fusion Nexus"
+            />
+            <kbd class="search-kbd" id="searchKbdHint">Ctrl+K</kbd>
+            <button class="search-clear hidden" id="searchClearBtn" type="button" aria-label="Clear search">&times;</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="page-content" id="pageContent" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <!-- Sync & Backup Modal -->
+  <div class="modal-backdrop hidden" id="dataModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="dataModalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h2 id="dataModalTitle">Sync &amp; Local Backup</h2>
+          <p class="modal-sub">All completed labs, quizzes, notes, and custom catamaran parameters save locally in your browser.</p>
+        </div>
+        <button class="icon-btn" id="closeDataModalBtn" type="button" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-block">
+          <h3>JSON Backup</h3>
+          <div class="modal-actions">
+            <button class="btn btn-primary btn-sm" id="exportJsonBtn" type="button">Download Progress JSON</button>
+            <label class="btn btn-subtle btn-sm file-label">
+              Import JSON
+              <input type="file" id="importJsonInput" accept="application/json" hidden />
+            </label>
+          </div>
+        </div>
+        <div class="modal-block">
+          <h3>One-Tap Sync Link</h3>
+          <p class="muted-text">Copy a portable URL containing your current progress &amp; Catamaran Co-Design parameters.</p>
+          <div class="modal-actions">
+            <button class="btn btn-subtle btn-sm" id="copySyncLinkBtn" type="button">Copy Sync Link</button>
+            <button class="btn btn-danger-outline btn-sm" id="resetProgressBtn" type="button">Reset Progress</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal for Technical Figures -->
+  <div class="modal-backdrop hidden" id="figureModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="figureModalCaption">
+    <div class="modal modal-wide">
+      <div class="modal-head">
+        <h2 id="figureModalCaption">Technical Figure</h2>
+        <button class="icon-btn" id="closeFigureModalBtn" type="button" aria-label="Close image preview">&times;</button>
+      </div>
+      <div class="modal-body figure-modal-body">
+        <img id="figureModalImg" src="" alt="" class="figure-modal-img" />
+      </div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data/curriculum_part1.js"></script>
+  <script src="data/curriculum_part2.js"></script>
+  <script src="data/curriculum_part3.js"></script>
+  <script src="data/interactive_drills.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
